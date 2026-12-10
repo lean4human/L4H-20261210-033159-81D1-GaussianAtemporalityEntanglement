@@ -9,5 +9,39 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-033159-81D1-GaussianAtemporalityEntanglement",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove or disprove that every spatially physical two-mode Gaussian covariance matrix in standard form that is Gaussian-atemporal is the covariance matrix of an entangled state.",
+          "title": "Does Gaussian atemporality imply entanglement for two-mode Gaussian states?",
+          "value": "The implication links failure of both directional Gaussian channel tests to entanglement of the corresponding bipartite Gaussian state."
+        },
+        "zh": {
+          "statement": "证明或否证以下命题。每个具有空间物理性且采用标准形式的双模高斯协方差矩阵，若具有高斯非时间性，则对应的高斯态是纠缠态。",
+          "title": "双模高斯态的高斯非时间性是否蕴含纠缠？",
+          "value": "该蕴含把两个方向的高斯信道检验均失败与对应双体高斯态的纠缠联系起来。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Minjeong Song",
+          "Jayne Thompson",
+          "Matthew S. Winnel",
+          "Biveen Shajilal",
+          "Timothy C. Ralph",
+          "Syed M. Assad",
+          "Mile Gu"
+        ],
+        "locator": "arXiv:2508.11804v2. Section III.D, printed and PDF p. 6, right column below Fig. 3, “From Fig. 3, Gaussian-atemporality appears to imply entanglement.”",
+        "path": "README.md",
+        "prior_credit": "Song et al. propose the implication on the basis of Fig. 3. The paper cites the two-mode Gaussian PPT equivalence in Appendix B, Example 1, part (2). TrureTuring proves the full covariance-matrix implication in D5.S3.Estimation.GaussianAtemporalityEntanglement.result at commit 60e05b8f00446405fcf3d4251896a4c004852ef7.",
+        "revision": "97c8eaad5c0bce4669d714ac4630e1ed3689af6e",
+        "sha256": "69d885c044d3621a88ffa9d114b7b3fe83e1950d59f18d36739866e1f44e6161"
+      },
+      "state": "preparing",
+      "target_digest": "383bf9671130a6f317645af89ef6af8416315ce47a8aa8028efdf2d01d10682d"
+    }
+  }
 }
