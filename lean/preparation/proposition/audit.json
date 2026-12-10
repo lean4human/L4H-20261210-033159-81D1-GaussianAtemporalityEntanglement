@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The construction admits zero or singular cross blocks. The subsequent uncertainty condition governs which block data correspond to physical states.",
+      "clause": "covariance-domain",
+      "conclusion": "These definitions supply the real four-by-four covariance and the symplectic form used in the physicality, channel and partial-transpose predicates.",
+      "definitions": "The block construction places C above the diagonal and its transpose below it. The two-by-two symplectic matrix has entries 0, 1, −1, 0 in row order.",
+      "dependencies": "Paper § II.A fixes the row order and units. Equations (1) and (2) yield Matrix.fromBlocks VA C Cᵀ VB with a two-element index for each block.",
+      "hypotheses": "The first and second blocks represent the local covariance matrices and the third represents the cross block. Spatial admissibility is imposed by the later hypothesis.",
+      "nonvacuity": "Taking both local blocks to be the two-by-two identity and C to be zero gives the standard-basis covariance of two independent vacuum modes.",
+      "quantifiers": "The target ranges over every triple of real two-by-two matrices. The two summands of the combined index type each enumerate two quadratures of one mode.",
+      "scope_and_credit": "Song et al. supply the Gaussian covariance convention and standard quadrature coordinates. The formal target uses second moments, consistent with the paper's covariance-only test.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal local diagonal entries and equal local blocks are permitted. Positivity and invertibility of the entries follow under spatial physicality.",
+      "clause": "standard-form",
+      "conclusion": "This predicate supplies the first antecedent of the implication. The local covariance format agrees with the chosen quadrature bases for A and B.",
+      "definitions": "The conjunction of VA.IsDiag and VB.IsDiag expresses that both off-diagonal entries of each local covariance block vanish.",
+      "dependencies": "Paper Definition 1 uses locally diagonal covariance matrices. Lean applies Matrix.IsDiag to the two named local blocks without a basis-existence condition.",
+      "hypotheses": "The diagonal requirement is exactly the local standard-form hypothesis of Definition 1. The cross block C ranges independently over real two-by-two matrices.",
+      "nonvacuity": "The vacuum product and the two-mode squeezed vacuum in the source both have diagonal local blocks in these quadrature coordinates.",
+      "quantifiers": "Each triple in the universal implication is considered subject to both local blocks being diagonal in the prescribed mode-wise basis.",
+      "scope_and_credit": "The scope uses standard form as defined by Song et al. in Definition 1, where only the local covariance blocks must be diagonal.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The semidefinite inequality includes uncertainty saturation. Even at saturation the local determinants are at least one, so the local inverses are valid.",
+      "clause": "spatial-physicality",
+      "conclusion": "The two local Hermitian principal matrices are positive semidefinite. For a diagonal local block with entries a and b, this gives a,b ≥ 0 and ab ≥ 1, hence invertibility.",
+      "definitions": "Matrix.map Complex.ofReal embeds the real covariance entrywise. Complex.I scales the block diagonal matrix with one symplectic form in each mode.",
+      "dependencies": "The physicality predicate uses the paper's symplectic form and normalization together with the Gaussian covariance uncertainty condition and Mathlib's Hermitian PosSemidef predicate.",
+      "hypotheses": "Section III.D restricts the claim to covariances of spatial two-mode Gaussian states. The standard symplectic uncertainty inequality implements this restriction in the adopted units.",
+      "nonvacuity": "The product vacuum has both local uncertainties equal to I + iΩ, with eigenvalues zero and two. This supplies an explicit physical boundary case.",
+      "quantifiers": "The same three blocks remain fixed when the full complex Hermitian uncertainty matrix is tested. Both mode uncertainties are covered by its principal submatrices.",
+      "scope_and_credit": "The paper distinguishes spatial covariance from a general space-time covariance in § II.B and restricts the entanglement comparison to the spatially compatible class in § III.D.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero eigenvalue in X is admitted by positive semidefiniteness. The channel test fails when this Hermitian matrix has a negative eigenvalue.",
+      "clause": "forward-channel-matrix",
+      "conclusion": "The resulting complex Hermitian matrix is exactly the A-to-B complete-positivity test in Eq. (5), with the sign convention of Eq. (8).",
+      "definitions": "Equation (7) gives T as Cᵀ times the inverse of VA, and N as VB minus Cᵀ VA⁻¹ C. Equation (8) adds iΩ and subtracts iTΩTᵀ.",
+      "dependencies": "The reconstruction uses the ordinary inverse of a physically invertible local block, real transposition for the covariance and channel data, and entrywise embedding into the complex matrices.",
+      "hypotheses": "Spatial physicality ensures VA is invertible. The real covariance's positive semidefiniteness also gives the Schur-complement noise condition on this domain.",
+      "nonvacuity": "With independent vacuum inputs the reconstruction gives T = 0 and N = I. The two-mode squeezed vacuum at nonzero squeezing gives a failing channel test.",
+      "quantifiers": "For each fixed triple the forward matrices T and N are determined by Eq. (7). The target computes them directly from the input blocks.",
+      "scope_and_credit": "Song et al. give the reconstruction and the complete-positivity test in Theorem 2 and Eqs. (5), (7) and (8). The target uses their matrix criterion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Each direction accepts a positive semidefinite matrix with zero eigenvalues as compatible. A single compatible direction prevents the conjunction from holding.",
+      "clause": "bidirectional-atemporality",
+      "conclusion": "The conjunction gives the Gaussian-atemporality antecedent of the implication, expressing failure of temporal compatibility in both directions.",
+      "definitions": "Swapping A and B exchanges VA and VB and transposes the upper-right cross block. The same forward formula on those data yields the reverse matrix.",
+      "dependencies": "The final paragraph of § III.B supplies the forward and reverse criteria. The reverse test uses the covariance block permutation and the same matrix construction.",
+      "hypotheses": "The target requires the conjunction of two failures of positive semidefiniteness, one for A to B and the other for B to A.",
+      "nonvacuity": "The two-mode squeezed vacuum with nonzero squeezing is symmetric under exchange and belongs to the atemporal family in Appendix B, Example 1.",
+      "quantifiers": "A single fixed covariance is tested in both causal directions. Neither direction has a separately chosen covariance or a free channel parameter.",
+      "scope_and_credit": "The two-direction meaning is stated by Song et al. in § III.B. Their distinct one-direction asymmetry example appears in § III.E and Appendix B, Example 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The partial-transpose uncertainty threshold retains equality. A minimum partial-transpose symplectic eigenvalue strictly below one gives the failure used by the conclusion.",
+      "clause": "gaussian-ppt-entanglement",
+      "conclusion": "The final Lean predicate negates positive semidefiniteness of ΛVΛ + i(Ω ⊕ Ω). Under the cited two-mode criterion this is entanglement.",
+      "definitions": "The first mode block of Λ is diagonal with entries 1 and −1 and the second is the identity. Congruence by Λ flips p_A before testing the uncertainty inequality.",
+      "dependencies": "Appendix B flips p_B. The product of the two momentum flips reverses both symplectic blocks, so conjugation after congruence identifies the two tests and preserves positive semidefiniteness.",
+      "hypotheses": "Identification of covariance non-PPT with entanglement uses the one-mode versus one-mode Gaussian PPT equivalence, with spatial physicality supplied by the target.",
+      "nonvacuity": "The source's squeezed vacuum with positive squeezing has minimum partial-transpose symplectic eigenvalue exp(−2r), which is strictly below one.",
+      "quantifiers": "The partial-transpose covariance test is applied to each fixed spatially physical two-mode Gaussian covariance in the implication.",
+      "scope_and_credit": "The cited Gaussian PPT theorem supplies the interpretation as entanglement. The frozen Lean predicate and the TrureTuring result formalize the covariance inequality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Pure states and saturated spatial uncertainty remain in scope. Any compatible temporal direction excludes the atemporality antecedent, including equality in its positivity test.",
+      "clause": "universal-implication",
+      "conclusion": "The direction is Gaussian atemporality implies covariance non-PPT, agreeing with the § III.D sentence below Figure 3 and the positive upstream declaration.",
+      "definitions": "The implication refers to the locally diagonal spatial covariance, both directional Gaussian-channel tests, and entanglement via the two-mode Gaussian PPT criterion.",
+      "dependencies": "The formal statement combines Eqs. (2), (5), (7) and (8) and the two-mode PPT test from Appendix B. At the fixed commit, the registered result proves the same matrix implication.",
+      "hypotheses": "The Lean implication assumes local standard form, spatial physicality and failure of both temporal tests in the same covariance, in that order.",
+      "nonvacuity": "Section III.D and Appendix B give physical squeezed examples to which all three antecedents apply. These examples witness applicability of the general implication.",
+      "quantifiers": "The single universal quantifier covers all real two-by-two local and cross block triples. The three stated antecedents restrict the applicable covariance class.",
+      "scope_and_credit": "Song et al. propose the implication in arXiv:2508.11804v2. Their examples address the converse and special families. TrureTuring's fixed result supplies the full formal implication.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a7672f33f832e0537804e6da93f75d9787e5a83ca6f5f7bc22fac1033d9faeee",
+  "repository": "lean4human/L4H-20261210-033159-81D1-GaussianAtemporalityEntanglement",
+  "reviewer_operation": "site-review-3EqcOwIGEYrBY6P6nr5mV9Op3FJfbmHNwlzEOM6w92c",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement and definitions cover the scope of the unnumbered p. 6 implication from Gaussian atemporality to entanglement. The anchored clauses account for both local covariance blocks, the unrestricted real cross block, the paper's quadratures and local standard form, the spatial uncertainty condition, the forward matrix and the reverse test, and the two-mode partial-transpose conclusion. The converse is addressed by the paper's examples. Observation 1 also raises a separate sufficient-entanglement threshold question. The original p. 6 implication is attributed to Song et al., the PPT interpretation to their cited Gaussian criterion, and the complete formal covariance implication to the fixed TrureTuring declaration.",
+  "source_digest": "69d885c044d3621a88ffa9d114b7b3fe83e1950d59f18d36739866e1f44e6161",
+  "target_id": "proposition"
+}
