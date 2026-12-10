@@ -24,6 +24,30 @@
           "value": "该蕴含把两个方向的高斯信道检验均失败与对应双体高斯态的纠缠联系起来。"
         }
       },
+      "review": {
+        "boundary_cases": "Spatial uncertainty and PPT allow equality. Spatial physicality guarantees local invertibility even at saturation. Each directional failure is failure of positive semidefiniteness in its own matrix.",
+        "correspondence": {
+          "conclusion": "The partially transposed covariance fails the spatial uncertainty condition. For the spatially physical two-mode Gaussian states under consideration, the PPT criterion identifies this conclusion with entanglement.",
+          "correspondence": "Lean uses block matrices and the paper's symplectic form. Exchanging the two local blocks and transposing the cross block implements the reverse test. Conjugation and a joint momentum flip match the paper's mode-B transpose to the mode-A test.",
+          "definitions": "Section II fixes the quadrature order, normalization, local standard form and real covariance blocks. Section III.B gives the two directional tests. Appendix B supplies the two-mode Gaussian PPT interpretation.",
+          "hypotheses": "The target assumes a spatially physical two-mode covariance with diagonal local blocks and two failed directional complete-positivity tests. Its type binds every real triple of two-by-two blocks.",
+          "reviewer": "site-review-3EqcOwIGEYrBY6P6nr5mV9Op3FJfbmHNwlzEOM6w92c",
+          "scope": "The registered implication is the unnumbered covariance conjecture below Fig. 3. The distinct sufficient-entanglement threshold discussed in Observation 1 is a separate quantitative question.",
+          "source_statement": "Section III.D, p. 6, right column below Fig. 3 says, “From Fig. 3, Gaussian-atemporality appears to imply entanglement.” The authors frame the general implication as a conjectural inference from examples and numerical observations."
+        },
+        "dependencies": "The source correspondence uses Eqs. (2), (5), (7) and (8), the standard Gaussian uncertainty condition and the cited two-mode PPT equivalence. The frozen target imports Mathlib. The separate solution imports the pinned TrureTuring module.",
+        "domains": "Both local modes have two real quadrature coordinates, giving real two-by-two blocks and a real four-by-four covariance. Uncertainty and directional tests are Hermitian matrix inequalities over the complex numbers.",
+        "evidence": {
+          "audit_sha256": "7973f73a9d4e3005a03d7544aff30679938c31f9a6a72f2177477ecd810e2b7e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a7672f33f832e0537804e6da93f75d9787e5a83ca6f5f7bc22fac1033d9faeee"
+        },
+        "nonvacuity": "The product vacuum satisfies standard form and spatial physicality. The paper's two-mode squeezed vacuum with positive squeezing additionally satisfies both atemporality tests.",
+        "preparer": "site-publication-97c8eaad5c0bce4669d714ac4630e1ed3689af6e",
+        "reviewer": "site-review-3EqcOwIGEYrBY6P6nr5mV9Op3FJfbmHNwlzEOM6w92c",
+        "source_sha256": "69d885c044d3621a88ffa9d114b7b3fe83e1950d59f18d36739866e1f44e6161",
+        "target_digest": "383bf9671130a6f317645af89ef6af8416315ce47a8aa8028efdf2d01d10682d"
+      },
       "source": {
         "authors": [
           "Minjeong Song",
@@ -40,7 +64,7 @@
         "revision": "97c8eaad5c0bce4669d714ac4630e1ed3689af6e",
         "sha256": "69d885c044d3621a88ffa9d114b7b3fe83e1950d59f18d36739866e1f44e6161"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "383bf9671130a6f317645af89ef6af8416315ce47a8aa8028efdf2d01d10682d"
     }
   }
