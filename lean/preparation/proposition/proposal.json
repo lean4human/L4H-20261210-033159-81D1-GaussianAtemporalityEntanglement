@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Use quadrature order $(q_A,p_A,q_B,p_B)$ and units $\\hbar=2$. Let $V_A,V_B,C\\in\\mathbb R^{2\\times2}$, and write\n$$\nV=\\begin{pmatrix}V_A&C\\\\C^{\\mathsf T}&V_B\\end{pmatrix},\n\\qquad\n\\Omega=\\begin{pmatrix}0&1\\\\-1&0\\end{pmatrix}.\n$$",
+      "id": "covariance-domain",
+      "lean_fragment": "noncomputable def gaussianAtemporalityOmega : Matrix (Fin 2) (Fin 2) ℝ :=\n  !![0, 1; -1, 0]\n\ndef gaussianAtemporalityCovariance (VA VB C : Matrix (Fin 2) (Fin 2) ℝ) :\n    Matrix (Fin 2 ⊕ Fin 2) (Fin 2 ⊕ Fin 2) ℝ :=\n  fromBlocks VA C Cᵀ VB",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Standard form means that $V_A$ and $V_B$ are diagonal.",
+      "id": "standard-form",
+      "lean_fragment": "def gaussianAtemporalityStandardForm (VA VB : Matrix (Fin 2) (Fin 2) ℝ) : Prop :=\n  VA.IsDiag ∧ VB.IsDiag",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Spatial physicality means $V+i(\\Omega\\oplus\\Omega)\\succeq 0$, where $\\succeq 0$ denotes Hermitian positive semidefiniteness. This condition ensures that both local blocks are invertible.",
+      "id": "spatial-physicality",
+      "lean_fragment": "noncomputable def gaussianAtemporalityPhysical (VA VB C : Matrix (Fin 2) (Fin 2) ℝ) : Prop :=\n  ((gaussianAtemporalityCovariance VA VB C).map Complex.ofReal +\n    Complex.I • (fromBlocks gaussianAtemporalityOmega 0 0 gaussianAtemporalityOmega).map\n      Complex.ofReal).PosSemidef",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define the forward atemporality matrix by\n$$\nT=C^{\\mathsf T}V_A^{-1},\\qquad N=V_B-C^{\\mathsf T}V_A^{-1}C,\n\\qquad X(V_A,V_B,C)=N+i\\Omega-iT\\Omega T^{\\mathsf T}.\n$$",
+      "id": "forward-channel-matrix",
+      "lean_fragment": "noncomputable def gaussianAtemporalityForwardX (VA VB C : Matrix (Fin 2) (Fin 2) ℝ) :\n    Matrix (Fin 2) (Fin 2) ℂ :=\n  let T := Cᵀ * VA⁻¹\n  let N := VB - Cᵀ * VA⁻¹ * C\n  N.map Complex.ofReal + Complex.I • gaussianAtemporalityOmega.map Complex.ofReal -\n    Complex.I • (T * gaussianAtemporalityOmega * Tᵀ).map Complex.ofReal",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Gaussian atemporality means that both $X(V_A,V_B,C)$ and $X(V_B,V_A,C^{\\mathsf T})$ fail to be positive semidefinite.",
+      "id": "bidirectional-atemporality",
+      "lean_fragment": "noncomputable def gaussianAtemporalityInBothDirections (VA VB C : Matrix (Fin 2) (Fin 2) ℝ) :\n    Prop :=\n  ¬ (gaussianAtemporalityForwardX VA VB C).PosSemidef ∧\n    ¬ (gaussianAtemporalityForwardX VB VA Cᵀ).PosSemidef",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For the two-mode Gaussian positive partial transpose (PPT) criterion, set $\\Lambda=\\operatorname{diag}(1,-1,1,1)$, which flips $p_A$. Entanglement is the failure of\n$$\n\\Lambda V\\Lambda+i(\\Omega\\oplus\\Omega)\\succeq 0.\n$$",
+      "id": "gaussian-ppt-entanglement",
+      "lean_fragment": "noncomputable def gaussianAtemporalityPartialTransposeA (VA VB C : Matrix (Fin 2) (Fin 2) ℝ) :\n    Matrix (Fin 2 ⊕ Fin 2) (Fin 2 ⊕ Fin 2) ℝ :=\n  let Λ : Matrix (Fin 2 ⊕ Fin 2) (Fin 2 ⊕ Fin 2) ℝ := fromBlocks (diagonal ![1, -1]) 0 0 1\n  Λ * gaussianAtemporalityCovariance VA VB C * Λ\n\nnoncomputable def gaussianAtemporalityEntangled (VA VB C : Matrix (Fin 2) (Fin 2) ℝ) : Prop :=\n  ¬ ((gaussianAtemporalityPartialTransposeA VA VB C).map Complex.ofReal +\n    Complex.I • (fromBlocks gaussianAtemporalityOmega 0 0 gaussianAtemporalityOmega).map\n      Complex.ofReal).PosSemidef",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove or disprove that every spatially physical two-mode Gaussian covariance matrix in standard form that is Gaussian-atemporal is the covariance matrix of an entangled state.",
+      "id": "universal-implication",
+      "lean_fragment": "noncomputable def wishpool_target_prop : Prop :=\n  ∀ VA VB C : Matrix (Fin 2) (Fin 2) ℝ,\n    gaussianAtemporalityStandardForm VA VB →\n    gaussianAtemporalityPhysical VA VB C →\n    gaussianAtemporalityInBothDirections VA VB C →\n    gaussianAtemporalityEntangled VA VB C",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-97c8eaad5c0bce4669d714ac4630e1ed3689af6e",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target states the universal implication in real covariance blocks. It formalizes spatial physicality, the failure of both directional channel tests, and failure of the partially transposed uncertainty test.",
+      "credit": "Minjeong Song, Jayne Thompson, Matthew S. Winnel, Biveen Shajilal, Timothy C. Ralph, Syed M. Assad, and Mile Gu propose the implication in arXiv:2508.11804v2, § III.D, p. 6. Appendix B cites the two-mode Gaussian PPT criterion. TrureTuring supplies the formal covariance implication at the fixed commit 60e05b8f00446405fcf3d4251896a4c004852ef7.",
+      "motivation": "Directional Gaussian-channel tests determine whether a covariance can come from measurements on a single mode at two times. The conjecture relates failure in both directions to entanglement of a spatially realizable two-mode Gaussian state.",
+      "statement": "Prove or disprove that every spatially physical two-mode Gaussian covariance matrix in standard form that is Gaussian-atemporal is the covariance matrix of an entangled state.",
+      "title": "Does Gaussian atemporality imply entanglement for two-mode Gaussian states?"
+    },
+    "zh": {
+      "contribution": "Lean 对任意三个实二阶协方差块陈述蕴含。目标保留局部对角与空间物理性，要求两个方向的信道检验均失败，并以部分转置后违反不确定关系表达纠缠。",
+      "credit": "Minjeong Song 等七位作者在 arXiv:2508.11804v2 第 III.D 节第 6 页图 3 下方右栏提出该蕴含。附录 B 引用双模高斯态的 PPT 判据。TrureTuring 在固定提交 60e05b8f00446405fcf3d4251896a4c004852ef7 给出协方差命题的形式化证明。",
+      "motivation": "两个方向的高斯信道检验判断同一组协方差能否由单一系统在两个时刻的测量产生。这个问题问，空间上可实现的双模高斯态在两个方向都无法作出这种解释时，是否必然纠缠。",
+      "statement": "证明或否证以下命题。每个具有空间物理性且采用标准形式的双模高斯协方差矩阵，若具有高斯非时间性，则对应的高斯态是纠缠态。",
+      "title": "双模高斯态的高斯非时间性是否蕴含纠缠？"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-033159-81D1-GaussianAtemporalityEntanglement",
+  "review_scope": {
+    "boundary_cases": "Spatial uncertainty and PPT allow equality. Spatial physicality guarantees local invertibility even at saturation. Each directional failure is failure of positive semidefiniteness in its own matrix.",
+    "correspondence": {
+      "conclusion": "The partially transposed covariance fails the spatial uncertainty condition. For the spatially physical two-mode Gaussian states under consideration, the PPT criterion identifies this conclusion with entanglement.",
+      "correspondence": "Lean uses block matrices and the paper's symplectic form. Exchanging the two local blocks and transposing the cross block implements the reverse test. Conjugation and a joint momentum flip match the paper's mode-B transpose to the mode-A test.",
+      "definitions": "Section II fixes the quadrature order, normalization, local standard form and real covariance blocks. Section III.B gives the two directional tests. Appendix B supplies the two-mode Gaussian PPT interpretation.",
+      "hypotheses": "The target assumes a spatially physical two-mode covariance with diagonal local blocks and two failed directional complete-positivity tests. Its type binds every real triple of two-by-two blocks.",
+      "reviewer": "site-review-3EqcOwIGEYrBY6P6nr5mV9Op3FJfbmHNwlzEOM6w92c",
+      "scope": "The registered implication is the unnumbered covariance conjecture below Fig. 3. The distinct sufficient-entanglement threshold discussed in Observation 1 is a separate quantitative question.",
+      "source_statement": "Section III.D, p. 6, right column below Fig. 3 says, “From Fig. 3, Gaussian-atemporality appears to imply entanglement.” The authors frame the general implication as a conjectural inference from examples and numerical observations."
+    },
+    "dependencies": "The source correspondence uses Eqs. (2), (5), (7) and (8), the standard Gaussian uncertainty condition and the cited two-mode PPT equivalence. The frozen target imports Mathlib. The separate solution imports the pinned TrureTuring module.",
+    "domains": "Both local modes have two real quadrature coordinates, giving real two-by-two blocks and a real four-by-four covariance. Uncertainty and directional tests are Hermitian matrix inequalities over the complex numbers.",
+    "nonvacuity": "The product vacuum satisfies standard form and spatial physicality. The paper's two-mode squeezed vacuum with positive squeezing additionally satisfies both atemporality tests.",
+    "preparer": "site-publication-97c8eaad5c0bce4669d714ac4630e1ed3689af6e",
+    "reviewer": "site-review-3EqcOwIGEYrBY6P6nr5mV9Op3FJfbmHNwlzEOM6w92c",
+    "source_sha256": "69d885c044d3621a88ffa9d114b7b3fe83e1950d59f18d36739866e1f44e6161",
+    "target_digest": "383bf9671130a6f317645af89ef6af8416315ce47a8aa8028efdf2d01d10682d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Minjeong Song",
+      "Jayne Thompson",
+      "Matthew S. Winnel",
+      "Biveen Shajilal",
+      "Timothy C. Ralph",
+      "Syed M. Assad",
+      "Mile Gu"
+    ],
+    "locator": "arXiv:2508.11804v2. Section III.D, printed and PDF p. 6, right column below Fig. 3, “From Fig. 3, Gaussian-atemporality appears to imply entanglement.”",
+    "path": "README.md",
+    "prior_credit": "Song et al. propose the implication on the basis of Fig. 3. The paper cites the two-mode Gaussian PPT equivalence in Appendix B, Example 1, part (2). TrureTuring proves the full covariance-matrix implication in D5.S3.Estimation.GaussianAtemporalityEntanglement.result at commit 60e05b8f00446405fcf3d4251896a4c004852ef7.",
+    "revision": "97c8eaad5c0bce4669d714ac4630e1ed3689af6e",
+    "sha256": "69d885c044d3621a88ffa9d114b7b3fe83e1950d59f18d36739866e1f44e6161"
+  },
+  "source_digest": "69d885c044d3621a88ffa9d114b7b3fe83e1950d59f18d36739866e1f44e6161",
+  "sources": {
+    "README.md": {
+      "sha256": "69d885c044d3621a88ffa9d114b7b3fe83e1950d59f18d36739866e1f44e6161"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped ComplexOrder\n\nnoncomputable def gaussianAtemporalityOmega : Matrix (Fin 2) (Fin 2) ℝ :=\n  !![0, 1; -1, 0]\n\ndef gaussianAtemporalityCovariance (VA VB C : Matrix (Fin 2) (Fin 2) ℝ) :\n    Matrix (Fin 2 ⊕ Fin 2) (Fin 2 ⊕ Fin 2) ℝ :=\n  fromBlocks VA C Cᵀ VB\n\ndef gaussianAtemporalityStandardForm (VA VB : Matrix (Fin 2) (Fin 2) ℝ) : Prop :=\n  VA.IsDiag ∧ VB.IsDiag\n\nnoncomputable def gaussianAtemporalityPhysical (VA VB C : Matrix (Fin 2) (Fin 2) ℝ) : Prop :=\n  ((gaussianAtemporalityCovariance VA VB C).map Complex.ofReal +\n    Complex.I • (fromBlocks gaussianAtemporalityOmega 0 0 gaussianAtemporalityOmega).map\n      Complex.ofReal).PosSemidef\n\nnoncomputable def gaussianAtemporalityForwardX (VA VB C : Matrix (Fin 2) (Fin 2) ℝ) :\n    Matrix (Fin 2) (Fin 2) ℂ :=\n  let T := Cᵀ * VA⁻¹\n  let N := VB - Cᵀ * VA⁻¹ * C\n  N.map Complex.ofReal + Complex.I • gaussianAtemporalityOmega.map Complex.ofReal -\n    Complex.I • (T * gaussianAtemporalityOmega * Tᵀ).map Complex.ofReal\n\nnoncomputable def gaussianAtemporalityInBothDirections (VA VB C : Matrix (Fin 2) (Fin 2) ℝ) :\n    Prop :=\n  ¬ (gaussianAtemporalityForwardX VA VB C).PosSemidef ∧\n    ¬ (gaussianAtemporalityForwardX VB VA Cᵀ).PosSemidef\n\nnoncomputable def gaussianAtemporalityPartialTransposeA (VA VB C : Matrix (Fin 2) (Fin 2) ℝ) :\n    Matrix (Fin 2 ⊕ Fin 2) (Fin 2 ⊕ Fin 2) ℝ :=\n  let Λ : Matrix (Fin 2 ⊕ Fin 2) (Fin 2 ⊕ Fin 2) ℝ := fromBlocks (diagonal ![1, -1]) 0 0 1\n  Λ * gaussianAtemporalityCovariance VA VB C * Λ\n\nnoncomputable def gaussianAtemporalityEntangled (VA VB C : Matrix (Fin 2) (Fin 2) ℝ) : Prop :=\n  ¬ ((gaussianAtemporalityPartialTransposeA VA VB C).map Complex.ofReal +\n    Complex.I • (fromBlocks gaussianAtemporalityOmega 0 0 gaussianAtemporalityOmega).map\n      Complex.ofReal).PosSemidef\n\nnoncomputable def wishpool_target_prop : Prop :=\n  ∀ VA VB C : Matrix (Fin 2) (Fin 2) ℝ,\n    gaussianAtemporalityStandardForm VA VB →\n    gaussianAtemporalityPhysical VA VB C →\n    gaussianAtemporalityInBothDirections VA VB C →\n    gaussianAtemporalityEntangled VA VB C\n",
+    "state": "preparing",
+    "target_digest": "383bf9671130a6f317645af89ef6af8416315ce47a8aa8028efdf2d01d10682d"
+  },
+  "target_id": "proposition"
+}
